@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <!-- บรรทัดนี้สำคัญมากเพื่อให้เปิดในมือถือได้พอดี -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday คุณย่า</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;500&display=swap');
+
+        body {
+            background-color: #fff0f3;
+            margin: 0;
+            padding: 0;
+            font-family: 'Kanit', sans-serif;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* หัวใจลอยๆ */
+        .heart-bg {
+            position: fixed;
+            top: -10%;
+            color: #ffb7c5;
+            z-index: -1;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh); }
+        }
+
+        .container {
+            text-align: center;
+            padding: 20px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .cake {
+            font-size: 80px; /* ปรับขนาดเล็กลงหน่อยให้เหมาะกับมือถือ */
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 50px;
+        }
+
+        #greeting-card {
+            display: none;
+            margin: 20px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 25px;
+            border: 4px solid #ffcad4;
+            box-shadow: 0 10px 20px rgba(255, 182, 193, 0.4);
+            width: 90%; /* ให้กว้างเกือบเต็มจอมือถือ */
+            max-width: 500px;
+            animation: popUp 0.6s ease-out;
+        }
+
+        @keyframes popUp {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        h1 { color: #ff4d6d; font-size: 1.5rem; }
+        p { font-size: 1rem; color: #666; }
+
+        /* ปรับกรอบรูปให้รองรับมือถือ */
+        .photo-grid {
+            display: flex;
+            flex-direction: column; /* เรียงเป็นแนวตั้งในมือถือ */
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .photo-frame {
+            background: white;
+            padding: 5px;
+            border-radius: 15px;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+            border: 2px solid #ffe5ec;
+        }
+
+        .photo-frame img {
+            width: 100%; /* ให้รูปกว้างเต็มกรอบ */
+            height: auto; /* ปรับความสูงตามอัตราส่วนรูป */
+            border-radius: 10px;
+            display: block;
+        }
+
+        /* ถ้าเปิดในคอมพิวเตอร์ (จอใหญ่) ให้รูปเรียงกันสวยๆ */
+        @media (min-width: 600px) {
+            .photo-grid {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .cake { font-size: 120px; }
+            h1 { font-size: 2rem; }
+        }
+
+        .instruction { color: #ff758f; font-size: 0.9rem; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="cake" onclick="showGreeting()">🎂</div>
+    <div class="instruction">จิ้มที่เค้กเพื่อดูเซอร์ไพรส์นะครับ ❤️</div>
+
+    <div id="greeting-card">
+        <div style="color: #ff4d6d;">❤️❤️❤️</div>
+        <h1>สุขสันต์วันเกิดคุณย่าครับ</h1>
+        <p>ขอให้คุณย่าสุขภาพแข็งแรง<br>ยิ้มเก่งๆ และมีความสุขมากๆ นะครับ!<br>รักคุณย่าที่สุดเลย ❤️</p>
+        
+        <div class="photo-grid">
+            <div class="photo-frame"><img src="photo1.jpg" alt="รูป 1"></div>
+            <div class="photo-frame"><img src="photo2.jpg" alt="รูป 2"></div>
+            <div class="photo-frame"><img src="photo3.jpg" alt="รูป 3"></div>
+            <div class="photo-frame"><img src="photo4.jpg" alt="รูป 4"></div>
+            <div class="photo-frame"><img src="photo5.jpg" alt="รูป 5"></div>
+        </div>
+        <div style="margin-top:20px; color: #ff4d6d;">💖💖💖</div>
+    </div>
+</div>
+
+<script>
+    function createHearts() {
+        // ลดจำนวนหัวใจลงเล็กน้อยในมือถือเพื่อไม่ให้เครื่องค้าง
+        const heartCount = window.innerWidth < 600 ? 15 : 30;
+        for (let i = 0; i < heartCount; i++) {
+            let heart = document.createElement('div');
+            heart.className = 'heart-bg';
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            heart.style.opacity = Math.random();
+            heart.style.fontSize = (Math.random() * 15 + 10) + 'px';
+            document.body.appendChild(heart);
+        }
+    }
+
+    function showGreeting() {
+        document.getElementById('greeting-card').style.display = 'block';
+        document.querySelector('.cake').innerHTML = '🎁';
+        createHearts();
+        // เลื่อนหน้าจอลงมาให้เห็นข้อความอัตโนมัติ
+        window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+    }
+
+    createHearts();
+</script>
+
+</body>
+</html>
